@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love, Choices &amp; Emotions through Songs</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+html, body { height: 100%; margin: 0; }
+body { font-family: 'Source Sans 3', sans-serif; }
+h1, h2, h3 { font-family: 'DM Serif Display', serif; }
+
+.nav-dot { transition: all 0.3s; }
+.nav-dot.active { transform: scale(1.4); }
+.section-enter { animation: fadeUp 0.5s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.gap-word { 
+  display: inline-block; 
+  min-width: 90px; 
+  border-bottom: 2px dashed; 
+  text-align: center; 
+  padding: 2px 6px; 
+  cursor: pointer; 
+  transition: all 0.25s; 
+  border-radius: 4px;
+}
+.gap-word.filled { border-bottom-style: solid; font-weight: 600; }
+.gap-word.correct { background: #d1fae5; border-color: #059669; color: #065f46; }
+.gap-word.incorrect { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+.word-bank-item {
+  display: inline-block; padding: 4px 14px; border-radius: 20px; cursor: pointer;
+  transition: all 0.2s; font-weight: 500; user-select: none;
+}
+.word-bank-item.used { opacity: 0.35; pointer-events: none; text-decoration: line-through; }
+
+.quiz-option {
+  padding: 10px 16px; border-radius: 10px; cursor: pointer; transition: all 0.2s;
+  border: 2px solid transparent; text-align: left;
+}
+.quiz-option:hover { transform: translateX(4px); }
+.quiz-option.selected { border-width: 2px; }
+.quiz-option.correct-answer { border-color: #059669 !important; background: #d1fae5 !important; color: #065f46 !important; }
+.quiz-option.wrong-answer { border-color: #dc2626 !important; background: #fee2e2 !important; color: #991b1b !important; }
+
+.match-item { padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: all 0.2s; user-select: none; }
+.match-item.selected-match { ring: 2px; outline: 3px solid; }
+.match-item.matched { opacity: 0.5; pointer-events: none; }
+
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  padding: 12px 24px; border-radius: 12px; font-weight: 600; z-index: 100;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 1.7s forwards;
+}
+@keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(20px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+@keyframes toastOut { to { opacity: 0; transform: translateX(-50%) translateY(20px); } }
+
+textarea:focus, input:focus { outline: none; }
+.debate-card { transition: transform 0.2s, box-shadow 0.2s; }
+.debate-card:hover { transform: translateY(-2px); }
+
+.progress-fill { transition: width 0.4s ease; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto" style="background: #1a1520;">
+   <!-- Progress bar -->
+   <div style="position:sticky;top:0;z-index:50;background:#1a1520;padding:8px 0 0;">
+    <div style="max-width:800px;margin:0 auto;padding:0 20px;">
+     <div style="height:4px;background:#2d2535;border-radius:99px;overflow:hidden;">
+      <div id="progressBar" class="progress-fill" style="height:100%;width:0%;background:linear-gradient(90deg,#e879a8,#c084fc);border-radius:99px;"></div>
+     </div>
+    </div>
+   </div><!-- Navigation dots -->
+   <nav id="navDots" style="position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:8px;"></nav>
+   <div style="max-width:800px;margin:0 auto;padding:20px 20px 60px;">
+    <!-- SECTION 0: Hero -->
+    <section class="section-enter" data-section="0" style="text-align:center;padding:40px 0 30px;">
+     <div style="font-size:48px;margin-bottom:12px;">
+      🎵💕
+     </div>
+     <h1 id="mainTitle" style="font-size:2.2rem;color:#f0e6ff;line-height:1.2;margin:0 0 10px;">Love, Choices &amp; Emotions through Songs</h1>
+     <p id="subtitle" style="color:#b8a5cf;font-size:1.1rem;margin:0 0 24px;">An interactive English lesson for B1 students</p><button onclick="scrollToSection(1)" style="background:linear-gradient(135deg,#e879a8,#c084fc);color:#fff;border:none;padding:12px 32px;border-radius:99px;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit;"> Start the Lesson <i data-lucide="arrow-right" style="width:18px;height:18px;display:inline;vertical-align:middle;margin-left:4px;"></i> </button>
+    </section><!-- SECTION 1: Introduction -->
+    <section data-section="1" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;">
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 16px;">🌹 Section 1: Love &amp; Relationships</h2>
+      <p style="color:#c9b8de;line-height:1.7;margin:0 0 14px;">Love is one of the most powerful emotions we feel. It inspires art, music, and poetry. But love is also complicated — it comes with <strong style="color:#e879a8;">joy</strong>, <strong style="color:#c084fc;">regret</strong>, difficult <strong style="color:#f0e6ff;">choices</strong>, and deep <strong style="color:#e879a8;">emotions</strong>.</p>
+      <p style="color:#c9b8de;line-height:1.7;margin:0 0 14px;">In this lesson, we'll explore two songs about love:</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+       <div style="flex:1;min-width:220px;background:#2d2535;border-radius:12px;padding:16px;border-left:3px solid #e879a8;">
+        <p style="color:#e879a8;font-weight:600;margin:0 0 4px;">Song 1</p>
+        <p style="color:#f0e6ff;margin:0;font-family:'DM Serif Display',serif;">"I'm Sorry I'm Here with Someone Else"</p>
+        <p style="color:#9a8aaf;margin:4px 0 0;font-size:0.9rem;">About regret and being torn between two people</p>
+       </div>
+       <div style="flex:1;min-width:220px;background:#2d2535;border-radius:12px;padding:16px;border-left:3px solid #c084fc;">
+        <p style="color:#c084fc;font-weight:600;margin:0 0 4px;">Song 2</p>
+        <p style="color:#f0e6ff;margin:0;font-family:'DM Serif Display',serif;">"Die with a Smile"</p>
+        <p style="color:#9a8aaf;margin:4px 0 0;font-size:0.9rem;">About eternal love and living in the moment</p>
+       </div>
+      </div>
+      <p style="color:#9a8aaf;font-size:0.9rem;margin:0;">🎯 <strong>Focus:</strong> Vocabulary about emotions, expressing opinions, agreeing &amp; disagreeing</p>
+     </div>
+     <div style="text-align:right;"><button onclick="scrollToSection(2)" class="next-btn" style="background:#2d2535;color:#e879a8;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Next: Discussion →</button>
+     </div>
+    </section><!-- SECTION 2: Pre-Listening Discussion -->
+    <section data-section="2" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;">
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 16px;">💬 Section 2: Pre-Listening Discussion</h2>
+      <p style="color:#c9b8de;margin:0 0 16px;">Think about these questions. Click each one to write your thoughts:</p>
+      <div id="discussionQs"></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;">
+      <button onclick="scrollToSection(1)" class="next-btn" style="background:#2d2535;color:#9a8aaf;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">← Back</button> <button onclick="scrollToSection(3)" class="next-btn" style="background:#2d2535;color:#e879a8;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Next: Listening →</button>
+     </div>
+    </section><!-- SECTION 3: Listening - Main Idea -->
+    <section data-section="3" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;">
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 16px;">🎧 Section 3: Listening — Main Idea</h2>
+      <p style="color:#c9b8de;margin:0 0 20px;">After listening to the songs, choose the best answer for each question.</p>
+      <div id="listeningQuiz"></div><button id="checkListening" onclick="checkListeningAnswers()" style="background:linear-gradient(135deg,#e879a8,#c084fc);color:#fff;border:none;padding:10px 28px;border-radius:99px;cursor:pointer;font-weight:600;margin-top:16px;font-family:inherit;display:none;">Check Answers</button>
+      <div id="listeningFeedback" style="margin-top:12px;"></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;">
+      <button onclick="scrollToSection(2)" class="next-btn" style="background:#2d2535;color:#9a8aaf;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">← Back</button> <button onclick="scrollToSection(4)" class="next-btn" style="background:#2d2535;color:#e879a8;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Next: Gap Fill →</button>
+     </div>
+    </section><!-- SECTION 4: Gap Fill -->
+    <section data-section="4" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;">
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 6px;">✏️ Section 4: Gap Fill — Lyrics</h2>
+      <p style="color:#c9b8de;margin:0 0 20px;">Click a gap, then click the word from the word bank to fill it in.</p>
+      <div id="gapFillSong1"></div>
+      <div id="gapFillSong2" style="margin-top:24px;"></div><button onclick="checkGapFill()" style="background:linear-gradient(135deg,#e879a8,#c084fc);color:#fff;border:none;padding:10px 28px;border-radius:99px;cursor:pointer;font-weight:600;margin-top:16px;font-family:inherit;">Check Answers</button>
+      <div id="gapFeedback" style="margin-top:12px;"></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;">
+      <button onclick="scrollToSection(3)" class="next-btn" style="background:#2d2535;color:#9a8aaf;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">← Back</button> <button onclick="scrollToSection(5)" class="next-btn" style="background:#2d2535;color:#e879a8;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Next: Vocabulary →</button>
+     </div>
+    </section><!-- SECTION 5: Vocabulary Matching -->
+    <section data-section="5" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;">
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 6px;">📚 Section 5: Vocabulary</h2>
+      <p style="color:#c9b8de;margin:0 0 20px;">Match each word with its meaning. Click a word, then click its definition.</p>
+      <div id="vocabMatch"></div>
+      <div id="vocabFeedback" style="margin-top:12px;"></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;">
+      <button onclick="scrollToSection(4)" class="next-btn" style="background:#2d2535;color:#9a8aaf;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">← Back</button> <button onclick="scrollToSection(6)" class="next-btn" style="background:#2d2535;color:#e879a8;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Next: Comprehension →</button>
+     </div>
+    </section><!-- SECTION 6: Comprehension -->
+    <section data-section="6" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;">
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 16px;">🔍 Section 6: Comprehension Questions</h2>
+      <div id="comprehensionQuiz"></div><button id="checkComp" onclick="checkComprehension()" style="background:linear-gradient(135deg,#e879a8,#c084fc);color:#fff;border:none;padding:10px 28px;border-radius:99px;cursor:pointer;font-weight:600;margin-top:16px;font-family:inherit;display:none;">Check Answers</button>
+      <div id="compFeedback" style="margin-top:12px;"></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;">
+      <button onclick="scrollToSection(5)" class="next-btn" style="background:#2d2535;color:#9a8aaf;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">← Back</button> <button onclick="scrollToSection(6.5)" class="next-btn" style="background:#2d2535;color:#e879a8;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Next: Grammar →</button>
+     </div>
+    </section><!-- SECTION 6.5: Grammar -->
+    <section data-section="6.5" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;">
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 16px;">✏️ Section 6.5: Grammar &amp; Structures</h2>
+      <p style="color:#c9b8de;margin:0 0 16px;">Choose the correct answer to complete each sentence.</p>
+      <div id="grammarQuiz"></div><button id="checkGrammar" onclick="checkGrammar()" style="background:linear-gradient(135deg,#e879a8,#c084fc);color:#fff;border:none;padding:10px 28px;border-radius:99px;cursor:pointer;font-weight:600;margin-top:16px;font-family:inherit;display:none;">Check Answers</button>
+      <div id="grammarFeedback" style="margin-top:12px;"></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;">
+      <button onclick="scrollToSection(6)" class="next-btn" style="background:#2d2535;color:#9a8aaf;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">← Back</button> <button onclick="scrollToSection(7)" class="next-btn" style="background:#2d2535;color:#e879a8;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Next: Speaking →</button>
+     </div>
+    </section><!-- SECTION 7: Speaking Tasks -->
+    <section data-section="7" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;">
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 16px;">🗣️ Section 7: Speaking — Opinions &amp; Debates</h2>
+      <p style="color:#c9b8de;margin:0 0 12px;">Use these phrases to express your opinion:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+       <span style="background:#2d2535;color:#e879a8;padding:6px 14px;border-radius:20px;font-size:0.9rem;">In my opinion...</span> <span style="background:#2d2535;color:#c084fc;padding:6px 14px;border-radius:20px;font-size:0.9rem;">I agree because...</span> <span style="background:#2d2535;color:#e879a8;padding:6px 14px;border-radius:20px;font-size:0.9rem;">I disagree because...</span> <span style="background:#2d2535;color:#c084fc;padding:6px 14px;border-radius:20px;font-size:0.9rem;">I think that...</span> <span style="background:#2d2535;color:#e879a8;padding:6px 14px;border-radius:20px;font-size:0.9rem;">On the other hand...</span>
+      </div>
+      <h3 style="color:#e879a8;font-size:1.1rem;margin:0 0 12px;">Debate Topics</h3>
+      <div id="debateCards"></div>
+      <h3 style="color:#c084fc;font-size:1.1rem;margin:16px 0 12px;">Quick Opinion Poll</h3>
+      <div id="opinionPoll"></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;">
+      <button onclick="scrollToSection(6)" class="next-btn" style="background:#2d2535;color:#9a8aaf;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">← Back</button> <button onclick="scrollToSection(8)" class="next-btn" style="background:#2d2535;color:#e879a8;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Next: Writing →</button>
+     </div>
+    </section><!-- SECTION 8: Writing Task -->
+    <section data-section="8" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;">
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 16px;">📝 Section 8: Writing Task</h2>
+      <p style="color:#c9b8de;margin:0 0 6px;">Write a short paragraph (60–80 words) about <strong style="color:#e879a8;">one</strong> of these topics:</p>
+      <div style="background:#2d2535;border-radius:12px;padding:16px;margin:12px 0;">
+       <p style="color:#f0e6ff;margin:0 0 8px;">A) Which song do you connect with more? Why?</p>
+       <p style="color:#f0e6ff;margin:0 0 8px;">B) Is it ever okay to leave someone you love for someone new?</p>
+       <p style="color:#f0e6ff;margin:0;">C) What does "dying with a smile" mean to you?</p>
+      </div>
+      <p style="color:#9a8aaf;font-size:0.85rem;margin:0 0 8px;">💡 Try to use: <em>In my opinion, I feel that, because, however, for example</em></p><textarea id="writingArea" placeholder="Write your paragraph here..." style="width:100%;min-height:140px;background:#2d2535;border:1px solid #3d3548;border-radius:12px;color:#f0e6ff;padding:14px;font-size:1rem;resize:vertical;font-family:inherit;box-sizing:border-box;"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+       <span id="wordCount" style="color:#9a8aaf;font-size:0.85rem;">0 words</span> <button onclick="saveWriting()" style="background:#2d2535;border:1px solid #e879a8;color:#e879a8;padding:8px 20px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Save ✓</button>
+      </div>
+      <div id="writingFeedback" style="margin-top:8px;"></div>
+     </div>
+     <div style="display:flex;justify-content:space-between;">
+      <button onclick="scrollToSection(7)" class="next-btn" style="background:#2d2535;color:#9a8aaf;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">← Back</button> <button onclick="scrollToSection(9)" class="next-btn" style="background:#2d2535;color:#e879a8;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Next: Role-Play →</button>
+     </div>
+    </section><!-- SECTION 9: Role-Play -->
+    <section data-section="9" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;">
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 16px;">🎭 Section 9: Role-Play</h2>
+      <p style="color:#c9b8de;margin:0 0 16px;">Work with a partner. Choose a situation card and act it out using the useful phrases below.</p>
+      <div id="rolePlayCards"></div>
+      <div style="background:#2d2535;border-radius:12px;padding:16px;margin-top:16px;">
+       <p style="color:#c084fc;font-weight:600;margin:0 0 8px;">Useful Phrases:</p>
+       <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span style="background:#1a1520;color:#c9b8de;padding:5px 12px;border-radius:16px;font-size:0.85rem;">I understand how you feel...</span> <span style="background:#1a1520;color:#c9b8de;padding:5px 12px;border-radius:16px;font-size:0.85rem;">I'm sorry, but...</span> <span style="background:#1a1520;color:#c9b8de;padding:5px 12px;border-radius:16px;font-size:0.85rem;">Can we talk about...?</span> <span style="background:#1a1520;color:#c9b8de;padding:5px 12px;border-radius:16px;font-size:0.85rem;">I think we should...</span> <span style="background:#1a1520;color:#c9b8de;padding:5px 12px;border-radius:16px;font-size:0.85rem;">How do you feel about...?</span> <span style="background:#1a1520;color:#c9b8de;padding:5px 12px;border-radius:16px;font-size:0.85rem;">That makes me feel...</span>
+       </div>
+      </div>
+     </div>
+     <div style="display:flex;justify-content:space-between;">
+      <button onclick="scrollToSection(8)" class="next-btn" style="background:#2d2535;color:#9a8aaf;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">← Back</button> <button onclick="scrollToSection(10)" class="next-btn" style="background:#2d2535;color:#e879a8;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">Next: Reflection →</button>
+     </div>
+    </section><!-- SECTION 10: Final Reflection -->
+    <section data-section="10" style="display:none;">
+     <div class="section-enter" style="background:#231e2e;border-radius:16px;padding:28px;margin-bottom:20px;text-align:center;">
+      <div style="font-size:48px;margin-bottom:12px;">
+       🌟
+      </div>
+      <h2 style="color:#f0e6ff;font-size:1.6rem;margin:0 0 16px;">Section 10: Final Reflection</h2>
+      <p style="color:#c9b8de;margin:0 0 20px;">You've completed the lesson! Take a moment to reflect on what you've learned.</p>
+      <div style="text-align:left;">
+       <div id="reflectionQs"></div>
+      </div>
+      <div id="scoreSummary" style="background:#2d2535;border-radius:12px;padding:20px;margin-top:20px;"></div><button onclick="scrollToSection(0)" style="background:linear-gradient(135deg,#e879a8,#c084fc);color:#fff;border:none;padding:12px 32px;border-radius:99px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:20px;font-family:inherit;"> 🔄 Start Again </button>
+     </div>
+     <div style="text-align:left;"><button onclick="scrollToSection(9)" class="next-btn" style="background:#2d2535;color:#9a8aaf;border:1px solid #3d3548;padding:10px 24px;border-radius:99px;cursor:pointer;font-weight:600;font-family:inherit;">← Back</button>
+     </div>
+    </section>
+   </div>
+  </div>
+  <script>
+// ===== CONFIG & SDK =====
+const defaultConfig = {
+  main_title: "Love, Choices & Emotions through Songs",
+  subtitle: "An interactive English lesson for B1 students",
+  background_color: "#1a1520",
+  surface_color: "#231e2e",
+  text_color: "#f0e6ff",
+  primary_action: "#e879a8",
+  secondary_action: "#c084fc",
+  font_family: "DM Serif Display",
+  font_size: 16
+};
+
+function applyConfig(config) {
+  const t = (k) => config[k] || defaultConfig[k];
+  document.getElementById('mainTitle').textContent = t('main_title');
+  document.getElementById('subtitle').textContent = t('subtitle');
+  
+  const app = document.getElementById('app');
+  app.style.background = t('background_color');
+  
+  document.querySelectorAll('h1,h2,h3').forEach(el => {
+    el.style.fontFamily = `${t('font_family')}, DM Serif Display, serif`;
+  });
+  
+  const base = t('font_size');
+  document.querySelectorAll('h1').forEach(el => el.style.fontSize = `${base * 2.2 / 16}rem`);
+  document.querySelectorAll('h2').forEach(el => el.style.fontSize = `${base * 1.6 / 16}rem`);
+  document.querySelectorAll('p').forEach(el => el.style.fontSize = `${base}px`);
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => {
+    const c = (key) => ({
+      get: () => config[key] || defaultConfig[key],
+      set: (v) => { config[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+    });
+    return {
+      recolorables: [c('background_color'), c('surface_color'), c('text_color'), c('primary_action'), c('secondary_action')],
+      borderables: [],
+      fontEditable: c('font_family'),
+      fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+    };
+  },
+  mapToEditPanelValues: (config) => new Map([
+    ["main_title", config.main_title || defaultConfig.main_title],
+    ["subtitle", config.subtitle || defaultConfig.subtitle]
+  ])
+});
+
+// ===== NAVIGATION =====
+let currentSection = 0;
+const totalSections = 12;
+
+function buildNavDots() {
+  const nav = document.getElementById('navDots');
+  for (let i = 0; i < totalSections; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    dot.style.cssText = `width:8px;height:8px;border-radius:50%;background:${i === 0 ? '#e879a8' : '#3d3548'};cursor:pointer;`;
+    dot.onclick = () => scrollToSection(i);
+    dot.title = `Section ${i}`;
+    nav.appendChild(dot);
+  }
+}
+
+function scrollToSection(idx) {
+  document.querySelectorAll('[data-section]').forEach(s => s.style.display = 'none');
+  const target = document.querySelector(`[data-section="${idx}"]`);
+  if (target) {
+    target.style.display = 'block';
+    target.querySelector('.section-enter')?.classList.remove('section-enter');
+    void target.offsetWidth;
+    target.querySelector('div')?.classList.add('section-enter');
+  }
+  currentSection = idx;
+  document.getElementById('progressBar').style.width = `${(idx / (totalSections - 1)) * 100}%`;
+  document.querySelectorAll('.nav-dot').forEach((d, i) => {
+    d.style.background = i === idx ? '#e879a8' : i < idx ? '#c084fc' : '#3d3548';
+    d.classList.toggle('active', i === idx);
+  });
+  document.getElementById('app').scrollTo({ top: 0, behavior: 'smooth' });
+  if (idx === 10) showScoreSummary();
+}
+
+// ===== TOAST =====
+function showToast(msg, type) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.style.background = type === 'success' ? '#059669' : type === 'error' ? '#dc2626' : '#c084fc';
+  t.style.color = '#fff';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2200);
+}
+
+// ===== SECTION 2: Discussion =====
+const discussionQuestions = [
+  "What kind of songs about love do you like? Why?",
+  "Have you ever had to make a difficult choice? How did you feel?",
+  "What emotions do you feel when you listen to sad love songs?",
+  "Do you think love songs help us understand our feelings better?"
+];
+
+function buildDiscussion() {
+  const container = document.getElementById('discussionQs');
+  discussionQuestions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:#2d2535;border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;';
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;" onclick="this.parentElement.querySelector('textarea').style.display=this.parentElement.querySelector('textarea').style.display==='none'?'block':'none'">
+        <p style="color:#f0e6ff;margin:0;"><strong style="color:#e879a8;">Q${i+1}.</strong> ${q}</p>
+        <i data-lucide="chevron-down" style="width:18px;height:18px;color:#9a8aaf;flex-shrink:0;"></i>
+      </div>
+      <textarea placeholder="Type your answer..." style="display:none;width:100%;margin-top:10px;min-height:70px;background:#1a1520;border:1px solid #3d3548;border-radius:8px;color:#f0e6ff;padding:10px;font-family:inherit;resize:vertical;box-sizing:border-box;font-size:0.95rem;"></textarea>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ===== SECTION 3: Listening Quiz =====
+const listeningQuestions = [
+  { q: 'What is the main feeling in "I\'m Sorry I\'m Here with Someone Else"?', opts: ['Pure happiness', 'Regret and guilt', 'Anger and revenge', 'Loneliness'], answer: 1 },
+  { q: 'What is the main message of "Die with a Smile"?', opts: ['Life is meaningless', 'Love can last forever, even to the end', 'We should be afraid of dying', 'Music is the most important thing'], answer: 1 },
+  { q: 'In Song 1, the singer is probably talking to...', opts: ['A stranger', 'Someone they still have feelings for', 'Their parents', 'A friend'], answer: 1 },
+  { q: 'The mood of "Die with a Smile" is mostly...', opts: ['Angry and dark', 'Romantic and bittersweet', 'Funny and playful', 'Boring and slow'], answer: 1 }
+];
+let listeningAnswers = {};
+
+function buildListeningQuiz() {
+  const container = document.getElementById('listeningQuiz');
+  listeningQuestions.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'margin-bottom:18px;';
+    div.innerHTML = `<p style="color:#f0e6ff;font-weight:600;margin:0 0 8px;">${qi+1}. ${item.q}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;">${item.opts.map((o,oi) =>
+        `<div class="quiz-option" data-qi="${qi}" data-oi="${oi}" onclick="selectListening(${qi},${oi})" style="background:#2d2535;color:#c9b8de;">${o}</div>`
+      ).join('')}</div>`;
+    container.appendChild(div);
+  });
+}
+
+function selectListening(qi, oi) {
+  listeningAnswers[qi] = oi;
+  document.querySelectorAll(`.quiz-option[data-qi="${qi}"]`).forEach(el => {
+    el.style.background = '#2d2535'; el.style.borderColor = 'transparent'; el.style.color = '#c9b8de';
+  });
+  const sel = document.querySelector(`.quiz-option[data-qi="${qi}"][data-oi="${oi}"]`);
+  sel.style.background = '#3d2545'; sel.style.borderColor = '#e879a8'; sel.style.color = '#f0e6ff';
+  if (Object.keys(listeningAnswers).length === listeningQuestions.length) {
+    document.getElementById('checkListening').style.display = 'inline-block';
+  }
+}
+
+let listeningScore = 0;
+function checkListeningAnswers() {
+  listeningScore = 0;
+  listeningQuestions.forEach((item, qi) => {
+    const correct = item.answer;
+    document.querySelectorAll(`.quiz-option[data-qi="${qi}"]`).forEach(el => {
+      const oi = parseInt(el.dataset.oi);
+      el.style.pointerEvents = 'none';
+      if (oi === correct) { el.classList.add('correct-answer'); }
+      else if (listeningAnswers[qi] === oi) { el.classList.add('wrong-answer'); }
+    });
+    if (listeningAnswers[qi] === correct) listeningScore++;
+  });
+  document.getElementById('listeningFeedback').innerHTML = `<p style="color:#e879a8;font-weight:600;">Score: ${listeningScore}/${listeningQuestions.length}</p>`;
+  document.getElementById('checkListening').style.display = 'none';
+}
+
+// ===== SECTION 4: Gap Fill =====
+const gapData = [
+  {
+    title: '"I\'m Sorry I\'m Here with Someone Else"',
+    color: '#e879a8',
+    lines: [
+      { text: "I'm ___ I'm here with someone else", answer: "sorry" },
+      { text: "But I can't stop ___ about you", answer: "thinking" },
+      { text: "My ___ is breaking every day", answer: "heart" },
+      { text: "I wish I could ___ back time", answer: "turn" }
+    ],
+    bank: ["sorry", "thinking", "heart", "turn"]
+  },
+  {
+    title: '"Die with a Smile"',
+    color: '#c084fc',
+    lines: [
+      { text: "If the world was ___ tonight", answer: "ending" },
+      { text: "I'd want to be with ___ by my side", answer: "you" },
+      { text: "We could ___ with a smile", answer: "die" },
+      { text: "Holding you ___ through it all", answer: "close" }
+    ],
+    bank: ["ending", "you", "die", "close"]
+  }
+];
+
+let selectedGap = null;
+let gapState = {}; // { "0-1": "sorry" }
+
+function buildGapFill() {
+  gapData.forEach((song, si) => {
+    const container = document.getElementById(si === 0 ? 'gapFillSong1' : 'gapFillSong2');
+    let html = `<p style="color:${song.color};font-weight:600;margin:0 0 10px;font-family:'DM Serif Display',serif;">${song.title}</p>`;
+    html += `<div style="background:#2d2535;border-radius:12px;padding:16px;margin-bottom:10px;">`;
+    song.lines.forEach((line, li) => {
+      const key = `${si}-${li}`;
+      const parts = line.text.split('___');
+      html += `<p style="color:#c9b8de;margin:${li > 0 ? '8px' : '0'} 0 0;line-height:1.8;">${parts[0]}<span class="gap-word" id="gap-${key}" data-key="${key}" data-answer="${line.answer}" onclick="selectGap('${key}')" style="border-color:#9a8aaf;color:#9a8aaf;">???</span>${parts[1] || ''}</p>`;
+    });
+    html += `</div>`;
+    // Word bank
+    const shuffled = [...song.bank].sort(() => Math.random() - 0.5);
+    html += `<div style="display:flex;flex-wrap:wrap;gap:8px;">`;
+    shuffled.forEach(w => {
+      html += `<span class="word-bank-item" id="wb-${si}-${w}" onclick="fillGap(${si},'${w}')" style="background:#2d2535;border:1px solid ${song.color};color:${song.color};">${w}</span>`;
+    });
+    html += `</div>`;
+    container.innerHTML = html;
+  });
+}
+
+function selectGap(key) {
+  document.querySelectorAll('.gap-word').forEach(g => g.style.outline = 'none');
+  const el = document.getElementById(`gap-${key}`);
+  el.style.outline = '2px solid #e879a8';
+  selectedGap = key;
+  // If gap already has word, free it
+  if (gapState[key]) {
+    const si = key.split('-')[0];
+    const wb = document.getElementById(`wb-${si}-${gapState[key]}`);
+    if (wb) wb.classList.remove('used');
+    el.textContent = '???';
+    el.classList.remove('filled');
+    delete gapState[key];
+  }
+}
+
+function fillGap(si, word) {
+  if (!selectedGap || !selectedGap.startsWith(si.toString())) return;
+  const el = document.getElementById(`gap-${selectedGap}`);
+  gapState[selectedGap] = word;
+  el.textContent = word;
+  el.classList.add('filled');
+  el.style.color = '#f0e6ff';
+  el.style.borderColor = '#f0e6ff';
+  el.style.outline = 'none';
+  const wb = document.getElementById(`wb-${si}-${word}`);
+  if (wb) wb.classList.add('used');
+  selectedGap = null;
+}
+
+let gapScore = 0;
+function checkGapFill() {
+  gapScore = 0;
+  let total = 0;
+  document.querySelectorAll('.gap-word').forEach(g => {
+    const key = g.dataset.key;
+    const answer = g.dataset.answer;
+    total++;
+    g.style.outline = 'none';
+    if (gapState[key] === answer) { g.classList.add('correct'); gapScore++; }
+    else { g.classList.add('incorrect'); if (!gapState[key]) g.textContent = answer; }
+    g.style.pointerEvents = 'none';
+  });
+  document.querySelectorAll('.word-bank-item').forEach(w => w.style.pointerEvents = 'none');
+  document.getElementById('gapFeedback').innerHTML = `<p style="color:#e879a8;font-weight:600;">Score: ${gapScore}/${total}</p>`;
+}
+
+// ===== SECTION 5: Vocabulary Matching =====
+const vocabPairs = [
+  { word: "regret", def: "A feeling of sadness about something you did or didn't do" },
+  { word: "torn", def: "Unable to decide between two things" },
+  { word: "bittersweet", def: "Happy and sad at the same time" },
+  { word: "eternal", def: "Lasting forever" },
+  { word: "guilt", def: "A bad feeling because you did something wrong" },
+  { word: "cherish", def: "To love and care for something deeply" }
+];
+
+let vocabSelectedWord = null;
+let vocabMatched = {};
+let vocabScore = 0;
+
+function buildVocabMatch() {
+  const container = document.getElementById('vocabMatch');
+  const shuffledDefs = [...vocabPairs].sort(() => Math.random() - 0.5);
+  let html = `<div style="display:flex;gap:16px;flex-wrap:wrap;">`;
+  html += `<div style="flex:1;min-width:140px;display:flex;flex-direction:column;gap:8px;">
+    <p style="color:#e879a8;font-weight:600;margin:0 0 4px;">Words</p>`;
+  vocabPairs.forEach((p, i) => {
+    html += `<div class="match-item" id="vw-${i}" onclick="selectVocabWord(${i})" style="background:#2d2535;color:#f0e6ff;border:1px solid #3d3548;">${p.word}</div>`;
+  });
+  html += `</div><div style="flex:2;min-width:200px;display:flex;flex-direction:column;gap:8px;">
+    <p style="color:#c084fc;font-weight:600;margin:0 0 4px;">Definitions</p>`;
+  shuffledDefs.forEach((p, i) => {
+    const origIdx = vocabPairs.findIndex(v => v.word === p.word);
+    html += `<div class="match-item" id="vd-${origIdx}" onclick="selectVocabDef(${origIdx})" style="background:#2d2535;color:#c9b8de;border:1px solid #3d3548;font-size:0.9rem;">${p.def}</div>`;
+  });
+  html += `</div></div>`;
+  container.innerHTML = html;
+}
+
+function selectVocabWord(i) {
+  if (vocabMatched[i]) return;
+  document.querySelectorAll('[id^="vw-"]').forEach(el => el.style.outlineColor = 'transparent');
+  document.getElementById(`vw-${i}`).style.outline = '2px solid #e879a8';
+  vocabSelectedWord = i;
+}
+
+function selectVocabDef(i) {
+  if (vocabSelectedWord === null || vocabMatched[vocabSelectedWord]) return;
+  if (vocabSelectedWord === i) {
+    // Correct match
+    vocabMatched[vocabSelectedWord] = true;
+    vocabScore++;
+    const wEl = document.getElementById(`vw-${vocabSelectedWord}`);
+    const dEl = document.getElementById(`vd-${i}`);
+    wEl.style.background = '#0d3320'; wEl.style.borderColor = '#059669'; wEl.style.color = '#6ee7b7'; wEl.classList.add('matched');
+    dEl.style.background = '#0d3320'; dEl.style.borderColor = '#059669'; dEl.style.color = '#6ee7b7'; dEl.classList.add('matched');
+    wEl.style.outline = 'none';
+    showToast('Correct! ✓', 'success');
+  } else {
+    showToast('Try again!', 'error');
+    document.getElementById(`vd-${i}`).style.background = '#3b1515';
+    setTimeout(() => { document.getElementById(`vd-${i}`).style.background = '#2d2535'; }, 600);
+  }
+  vocabSelectedWord = null;
+  if (Object.keys(vocabMatched).length === vocabPairs.length) {
+    document.getElementById('vocabFeedback').innerHTML = `<p style="color:#059669;font-weight:600;">🎉 All matched! ${vocabScore}/${vocabPairs.length}</p>`;
+  }
+}
+
+// ===== SECTION 6: Comprehension =====
+const compQuestions = [
+  { q: 'In Song 1, what is the singer apologising for?', opts: ['Being late', 'Being with someone else', 'Forgetting a birthday', 'Not listening'], answer: 1 },
+  { q: 'In "Die with a Smile", what would the singer do if the world was ending?', opts: ['Run away alone', 'Stay with the person they love', 'Call their family', 'Write a song'], answer: 1 },
+  { q: 'Which word best describes the singer in Song 1?', opts: ['Confident', 'Torn', 'Angry', 'Bored'], answer: 1 },
+  { q: 'What does "die with a smile" suggest about love?', opts: ['Love makes you weak', 'Love can give you peace even in the worst moment', 'Smiling is important', 'Dying is not scary'], answer: 1 }
+];
+let compAnswers = {};
+let compScore = 0;
+
+function buildComprehension() {
+  const container = document.getElementById('comprehensionQuiz');
+  compQuestions.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'margin-bottom:18px;';
+    div.innerHTML = `<p style="color:#f0e6ff;font-weight:600;margin:0 0 8px;">${qi+1}. ${item.q}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;">${item.opts.map((o,oi) =>
+        `<div class="quiz-option" data-cqi="${qi}" data-coi="${oi}" onclick="selectComp(${qi},${oi})" style="background:#2d2535;color:#c9b8de;">${o}</div>`
+      ).join('')}</div>`;
+    container.appendChild(div);
+  });
+}
+
+function selectComp(qi, oi) {
+  compAnswers[qi] = oi;
+  document.querySelectorAll(`.quiz-option[data-cqi="${qi}"]`).forEach(el => {
+    el.style.background = '#2d2535'; el.style.borderColor = 'transparent'; el.style.color = '#c9b8de';
+  });
+  const sel = document.querySelector(`.quiz-option[data-cqi="${qi}"][data-coi="${oi}"]`);
+  sel.style.background = '#3d2545'; sel.style.borderColor = '#c084fc'; sel.style.color = '#f0e6ff';
+  if (Object.keys(compAnswers).length === compQuestions.length) {
+    document.getElementById('checkComp').style.display = 'inline-block';
+  }
+}
+
+function checkComprehension() {
+  compScore = 0;
+  compQuestions.forEach((item, qi) => {
+    document.querySelectorAll(`.quiz-option[data-cqi="${qi}"]`).forEach(el => {
+      const oi = parseInt(el.dataset.coi);
+      el.style.pointerEvents = 'none';
+      if (oi === item.answer) el.classList.add('correct-answer');
+      else if (compAnswers[qi] === oi) el.classList.add('wrong-answer');
+    });
+    if (compAnswers[qi] === item.answer) compScore++;
+  });
+  document.getElementById('compFeedback').innerHTML = `<p style="color:#c084fc;font-weight:600;">Score: ${compScore}/${compQuestions.length}</p>`;
+  document.getElementById('checkComp').style.display = 'none';
+}
+
+// ===== SECTION 6.5: Grammar =====
+const grammarQuestions = [
+  { q: 'If I _____ you weren\'t with someone else, I would tell you how I feel.', opts: ['knew', 'know', 'had known', 'will know'], answer: 0, explain: 'We use the past simple in conditional sentences (second conditional).' },
+  { q: 'I _____ my feelings to you, but I was too scared.', opts: ['should tell', 'should have told', 'would tell', 'told'], answer: 1, explain: 'We use "should have + past participle" to express regret about something we didn\'t do.' },
+  { q: 'By the time we meet again, I _____ about this decision for months.', opts: ['will think', 'am thinking', 'will have been thinking', 'have been thinking'], answer: 2, explain: 'We use future perfect continuous for an action that will continue up to a point in the future.' },
+  { q: 'The song suggests that _____ with someone you love is peaceful.', opts: ['to die', 'dying', 'die', 'died'], answer: 1, explain: 'After "that", we use a gerund (noun form of the verb) when expressing ideas.' },
+  { q: 'She said, "I don\'t want to hurt you anymore." → She said _____ she _____ to hurt me anymore.', opts: ['that, doesn\'t want', 'that, didn\'t want', 'that, has wanted', 'that, wanted'], answer: 1, explain: 'In reported speech, we shift the tense back one step. Present simple becomes past simple.' },
+  { q: 'I wish I _____ the courage to leave and find real love.', opts: ['have', 'had', 'would have', 'have had'], answer: 1, explain: 'After "I wish", we use past simple for present situations (expressing regret).' }
+];
+let grammarAnswers = {};
+let grammarScore = 0;
+
+function buildGrammar() {
+  const container = document.getElementById('grammarQuiz');
+  grammarQuestions.forEach((item, qi) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'margin-bottom:18px;';
+    div.innerHTML = `<p style="color:#f0e6ff;font-weight:600;margin:0 0 8px;">${qi+1}. ${item.q}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;">${item.opts.map((o,oi) =>
+        `<div class="quiz-option" data-gqi="${qi}" data-goi="${oi}" onclick="selectGrammar(${qi},${oi})" style="background:#2d2535;color:#c9b8de;">${o}</div>`
+      ).join('')}</div>`;
+    container.appendChild(div);
+  });
+}
+
+function selectGrammar(qi, oi) {
+  grammarAnswers[qi] = oi;
+  document.querySelectorAll(`.quiz-option[data-gqi="${qi}"]`).forEach(el => {
+    el.style.background = '#2d2535'; el.style.borderColor = 'transparent'; el.style.color = '#c9b8de';
+  });
+  const sel = document.querySelector(`.quiz-option[data-gqi="${qi}"][data-goi="${oi}"]`);
+  sel.style.background = '#3d2545'; sel.style.borderColor = '#e879a8'; sel.style.color = '#f0e6ff';
+  if (Object.keys(grammarAnswers).length === grammarQuestions.length) {
+    document.getElementById('checkGrammar').style.display = 'inline-block';
+  }
+}
+
+function checkGrammar() {
+  grammarScore = 0;
+  grammarQuestions.forEach((item, qi) => {
+    document.querySelectorAll(`.quiz-option[data-gqi="${qi}"]`).forEach(el => {
+      const oi = parseInt(el.dataset.goi);
+      el.style.pointerEvents = 'none';
+      if (oi === item.answer) el.classList.add('correct-answer');
+      else if (grammarAnswers[qi] === oi) el.classList.add('wrong-answer');
+    });
+    if (grammarAnswers[qi] === item.answer) grammarScore++;
+  });
+  let html = `<p style="color:#e879a8;font-weight:600;">Score: ${grammarScore}/${grammarQuestions.length}</p>`;
+  grammarQuestions.forEach((item, qi) => {
+    if (grammarAnswers[qi] !== undefined) {
+      const correct = grammarAnswers[qi] === item.answer;
+      html += `<div style="background:#2d2535;border-radius:8px;padding:10px;margin-top:8px;border-left:3px solid ${correct?'#059669':'#dc2626'};">
+        <p style="color:#f0e6ff;margin:0 0 4px;font-size:0.9rem;"><strong>${qi+1}.</strong> <span style="color:${correct?'#6ee7b7':'#fca5a5'};">${correct?'✓ Correct':'✗ Incorrect'}</span></p>
+        <p style="color:#9a8aaf;margin:0;font-size:0.85rem;font-style:italic;">${item.explain}</p>
+      </div>`;
+    }
+  });
+  document.getElementById('grammarFeedback').innerHTML = html;
+  document.getElementById('checkGrammar').style.display = 'none';
+}
+
+// ===== SECTION 7: Speaking =====
+const debateTopics = [
+  { emoji: "💔", topic: "Is it better to tell someone you don't love them, or stay to avoid hurting them?", for: "Honesty is always best", against: "Sometimes a lie protects people" },
+  { emoji: "⏳", topic: "If you could only live one more day, would you spend it with the person you love?", for: "Love is the most important thing", against: "I'd want to do something for the world" },
+  { emoji: "🎵", topic: "Can a song change how you feel about love?", for: "Music deeply affects emotions", against: "Feelings come from real experiences" }
+];
+
+const pollQuestions = [
+  { q: "Which song speaks to you more?", opts: ["Song 1: I'm Sorry...", "Song 2: Die with a Smile"] },
+  { q: "Is regret a useful emotion?", opts: ["Yes, it helps us learn", "No, we should move forward"] }
+];
+let pollVotes = {};
+
+function buildSpeaking() {
+  const dc = document.getElementById('debateCards');
+  debateTopics.forEach((t, i) => {
+    dc.innerHTML += `<div class="debate-card" style="background:#2d2535;border-radius:12px;padding:16px;margin-bottom:10px;border-left:3px solid ${i%2===0?'#e879a8':'#c084fc'};">
+      <p style="color:#f0e6ff;margin:0 0 8px;font-weight:600;">${t.emoji} ${t.topic}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="background:#1a1520;color:#059669;padding:4px 12px;border-radius:16px;font-size:0.85rem;">👍 ${t.for}</span>
+        <span style="background:#1a1520;color:#dc2626;padding:4px 12px;border-radius:16px;font-size:0.85rem;">👎 ${t.against}</span>
+      </div>
+    </div>`;
+  });
+
+  const pc = document.getElementById('opinionPoll');
+  pollQuestions.forEach((p, pi) => {
+    let html = `<div style="background:#2d2535;border-radius:12px;padding:14px;margin-bottom:10px;">
+      <p style="color:#f0e6ff;margin:0 0 10px;font-weight:600;">${p.q}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">`;
+    p.opts.forEach((o, oi) => {
+      html += `<button id="poll-${pi}-${oi}" onclick="votePoll(${pi},${oi})" style="flex:1;min-width:140px;padding:10px;border-radius:8px;border:1px solid #3d3548;background:#1a1520;color:#c9b8de;cursor:pointer;font-family:inherit;font-weight:500;transition:all 0.2s;">${o}</button>`;
+    });
+    html += `</div><div id="pollResult-${pi}" style="margin-top:8px;"></div></div>`;
+    pc.innerHTML += html;
+  });
+}
+
+function votePoll(pi, oi) {
+  if (pollVotes[pi] !== undefined) return;
+  pollVotes[pi] = oi;
+  const btn = document.getElementById(`poll-${pi}-${oi}`);
+  btn.style.background = '#3d2545'; btn.style.borderColor = '#e879a8'; btn.style.color = '#e879a8';
+  document.getElementById(`pollResult-${pi}`).innerHTML = `<p style="color:#9a8aaf;font-size:0.85rem;margin:0;">✓ Your opinion is recorded! Discuss with your classmates.</p>`;
+}
+
+// ===== SECTION 8: Writing =====
+document.getElementById('writingArea').addEventListener('input', function() {
+  const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+  document.getElementById('wordCount').textContent = `${words} word${words !== 1 ? 's' : ''}`;
+  document.getElementById('wordCount').style.color = words >= 60 && words <= 80 ? '#059669' : words > 80 ? '#dc2626' : '#9a8aaf';
+});
+
+function saveWriting() {
+  const text = document.getElementById('writingArea').value.trim();
+  if (!text) { showToast('Write something first!', 'error'); return; }
+  const words = text.split(/\s+/).filter(w => w.length > 0).length;
+  let feedback = '';
+  if (words < 40) feedback = '⚠️ Try to write a bit more — aim for 60–80 words.';
+  else if (words < 60) feedback = '📝 Good start! Try to add a few more sentences to reach 60 words.';
+  else if (words <= 80) feedback = '🌟 Perfect length! Great job!';
+  else feedback = '📏 Nice writing! It\'s a bit long — try to keep it under 80 words.';
+  
+  // Check for target phrases
+  const lower = text.toLowerCase();
+  const phrases = ['in my opinion', 'i feel that', 'because', 'however', 'for example', 'i think'];
+  const used = phrases.filter(p => lower.includes(p));
+  if (used.length > 0) feedback += `<br><span style="color:#059669;">✓ You used: ${used.join(', ')}</span>`;
+  
+  document.getElementById('writingFeedback').innerHTML = `<div style="background:#2d2535;border-radius:8px;padding:12px;color:#c9b8de;">${feedback}</div>`;
+  showToast('Saved! ✓', 'success');
+}
+
+// ===== SECTION 9: Role-Play =====
+const rolePlaySituations = [
+  { emoji: "💬", title: "The Difficult Conversation", desc: "Person A wants to break up with Person B. Person B doesn't understand why. Have the conversation." },
+  { emoji: "🤝", title: "The Best Friend's Advice", desc: "Person A is torn between two people. Person B is their best friend giving advice." },
+  { emoji: "💌", title: "The Apology", desc: "Person A hurt Person B's feelings. Person A tries to apologise and explain." },
+  { emoji: "🌅", title: "The Last Day", desc: "If the world ended tomorrow, Person A and B discuss what they'd do together." }
+];
+
+function buildRolePlay() {
+  const container = document.getElementById('rolePlayCards');
+  rolePlaySituations.forEach((s, i) => {
+    const colors = ['#e879a8', '#c084fc', '#e879a8', '#c084fc'];
+    container.innerHTML += `<div style="background:#2d2535;border-radius:12px;padding:16px;margin-bottom:10px;border-left:3px solid ${colors[i]};">
+      <p style="color:${colors[i]};font-weight:700;margin:0 0 6px;font-size:1.05rem;">${s.emoji} ${s.title}</p>
+      <p style="color:#c9b8de;margin:0;line-height:1.6;">${s.desc}</p>
+    </div>`;
+  });
+}
+
+// ===== SECTION 10: Reflection =====
+const reflectionQs = [
+  "What is one new word you learned today?",
+  "Which activity did you enjoy the most?",
+  "How confident do you feel expressing your opinions in English now?"
+];
+
+function buildReflection() {
+  const container = document.getElementById('reflectionQs');
+  reflectionQs.forEach((q, i) => {
+    container.innerHTML += `<div style="background:#2d2535;border-radius:12px;padding:14px;margin-bottom:10px;">
+      <p style="color:#f0e6ff;font-weight:600;margin:0 0 8px;">${i+1}. ${q}</p>
+      <textarea placeholder="Your reflection..." style="width:100%;min-height:60px;background:#1a1520;border:1px solid #3d3548;border-radius:8px;color:#f0e6ff;padding:10px;font-family:inherit;resize:vertical;box-sizing:border-box;font-size:0.95rem;"></textarea>
+    </div>`;
+  });
+}
+
+function showScoreSummary() {
+  const total = listeningQuestions.length + 8 + compQuestions.length + vocabPairs.length + grammarQuestions.length; // gap=8
+  const earned = listeningScore + gapScore + compScore + vocabScore + grammarScore;
+  const pct = total > 0 ? Math.round((earned / total) * 100) : 0;
+  let emoji = pct >= 80 ? '🌟' : pct >= 60 ? '👍' : pct >= 40 ? '📚' : '💪';
+  let msg = pct >= 80 ? 'Excellent work!' : pct >= 60 ? 'Good job!' : pct >= 40 ? 'Keep practising!' : 'Don\'t give up!';
+  document.getElementById('scoreSummary').innerHTML = `
+    <p style="color:#f0e6ff;font-size:1.3rem;margin:0 0 8px;font-family:'DM Serif Display',serif;">${emoji} Your Score: ${earned}/${total} (${pct}%)</p>
+    <p style="color:#c9b8de;margin:0;">${msg}</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+      <span style="background:#1a1520;padding:6px 14px;border-radius:8px;color:#e879a8;font-size:0.9rem;">Listening: ${listeningScore}/${listeningQuestions.length}</span>
+      <span style="background:#1a1520;padding:6px 14px;border-radius:8px;color:#c084fc;font-size:0.9rem;">Gap Fill: ${gapScore}/8</span>
+      <span style="background:#1a1520;padding:6px 14px;border-radius:8px;color:#e879a8;font-size:0.9rem;">Vocab: ${vocabScore}/${vocabPairs.length}</span>
+      <span style="background:#1a1520;padding:6px 14px;border-radius:8px;color:#c084fc;font-size:0.9rem;">Comprehension: ${compScore}/${compQuestions.length}</span>
+      <span style="background:#1a1520;padding:6px 14px;border-radius:8px;color:#e879a8;font-size:0.9rem;">Grammar: ${grammarScore}/${grammarQuestions.length}</span>
+    </div>`;
+}
+
+// ===== INIT =====
+buildNavDots();
+buildDiscussion();
+buildListeningQuiz();
+buildGapFill();
+buildVocabMatch();
+buildComprehension();
+buildGrammar();
+buildSpeaking();
+buildRolePlay();
+buildReflection();
+lucide.createIcons();
+applyConfig(defaultConfig);
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f3782eea2d78038',t:'MTc3NzM5NDQ1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
